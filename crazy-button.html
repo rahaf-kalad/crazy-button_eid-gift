@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>زر العيد المجنون</title>
+
+<style>
+
+body{
+background:#111;
+color:white;
+font-family:Arial;
+text-align:center;
+margin-top:100px;
+overflow:hidden;
+}
+
+#btn{
+position:absolute;
+padding:15px 25px;
+font-size:18px;
+cursor:pointer;
+}
+
+footer{
+position:fixed;
+bottom:10px;
+width:100%;
+}
+
+.money{
+position:absolute;
+font-size:30px;
+pointer-events:none;
+animation:float 4s ease-out forwards;
+}
+
+@keyframes float{
+
+0%{
+transform:translate(0,0) rotate(0deg);
+opacity:1;
+}
+
+100%{
+transform:translate(var(--x),-600px) rotate(360deg);
+opacity:0;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>😂 زر العيد المجنون</h1>
+<p>حاول تضغط الزر</p>
+
+<button id="btn">خذ عيديتك</button>
+
+<footer>صنعته رهف</footer>
+
+<script>
+
+let btn=document.getElementById("btn");
+
+btn.onmouseover=function(){
+
+btn.style.left=Math.random()*(window.innerWidth-100)+"px";
+btn.style.top=Math.random()*(window.innerHeight-100)+"px";
+
+}
+
+btn.onclick=function(){
+
+alert("🎉 أمسكت الزر! هذه عيديتك");
+
+let rect=btn.getBoundingClientRect();
+
+for(let i=0;i<60;i++){
+
+let m=document.createElement("div");
+m.className="money";
+m.innerHTML="💸";
+
+m.style.left=rect.left+rect.width/2+"px";
+m.style.top=rect.top+"px";
+
+let randomX=(Math.random()*400-200)+"px";
+m.style.setProperty('--x',randomX);
+
+document.body.appendChild(m);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
